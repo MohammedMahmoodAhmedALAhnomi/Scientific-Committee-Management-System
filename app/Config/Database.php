@@ -41,11 +41,28 @@ class Database
     }
 
     public static function raw(string $sql, array $params = []): \PDOStatement
-    {
-        $stmt = self::getInstance()->getConnection()->prepare($sql);
-        $stmt->execute($params);
-        return $stmt;
+{
+    $stmt = self::getInstance()->getConnection()->prepare($sql);
+
+    foreach ($params as $key => $value) {
+        $parameter = is_int($key)
+            ? $key + 1
+            : ':' . ltrim($key, ':');
+
+        $type = match (true) {
+            is_int($value) => PDO::PARAM_INT,
+            is_bool($value) => PDO::PARAM_BOOL,
+            is_null($value) => PDO::PARAM_NULL,
+            default => PDO::PARAM_STR,
+        };
+
+        $stmt->bindValue($parameter, $value, $type);
     }
+
+    $stmt->execute();
+
+    return $stmt;
+}
 
     public static function fetch(string $sql, array $params = [])
     {
