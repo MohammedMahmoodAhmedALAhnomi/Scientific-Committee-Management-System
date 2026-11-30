@@ -33,7 +33,7 @@ return [
 
     '/admin' => ['controller' => 'DashboardController', 'action' => 'index', 'method' => 'GET', 'middleware' => ['Auth', 'AdminAccess']],
     '/admin/dashboard' => ['controller' => 'DashboardController', 'action' => 'index', 'method' => 'GET', 'middleware' => ['Auth', 'AdminAccess']],
-
+    '/admin/drive/test' => ['controller' => 'DriveStorageController', 'action' => 'test', 'method' => 'GET', 'middleware' => ['Auth', 'AdminAccess', 'Admin']],
     '/admin/majors' => ['controller' => 'MajorController', 'action' => 'index', 'method' => 'GET', 'middleware' => ['Auth', 'AdminAccess', 'Admin']],
     '/admin/majors/create' => ['controller' => 'MajorController', 'action' => 'create', 'method' => 'GET', 'middleware' => ['Auth', 'AdminAccess', 'Admin']],
     '/admin/majors/store' => ['controller' => 'MajorController', 'action' => 'store', 'method' => 'POST', 'middleware' => ['Auth', 'AdminAccess', 'Admin']],
