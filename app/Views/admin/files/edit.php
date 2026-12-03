@@ -57,7 +57,7 @@
                             <span class="badge bg-warning text-dark px-3 py-2 rounded-pill"><i class="fas fa-align-right ms-1"></i>هذا تكليف نصي مباشر</span>
                         </div>
                     <?php endif; ?>
-                    <input type="file" class="form-control rounded-3" id="file" name="file" accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.zip,.rar,.7z,.txt,.jpg,.jpeg,.png,.webp,.gif,.svg">
+                    <input type="file" class="form-control rounded-3" id="file" name="file" accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.zip,.rar,.7z,.txt,.jpg,.jpeg,.png,.webp,.gif,.svg,.html,.htm">
                 </div>
                 <div class="col-12">
                     <label for="description" class="form-label fw-bold">الوصف والملاحظات</label>
