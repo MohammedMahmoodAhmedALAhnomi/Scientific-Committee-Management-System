@@ -89,7 +89,7 @@ $routes = [
 
     '/admin/settings' => ['controller' => 'SettingController', 'action' => 'index', 'method' => 'GET', 'middleware' => ['Auth', 'AdminAccess', 'Admin']],
     '/admin/settings/update' => ['controller' => 'SettingController', 'action' => 'update', 'method' => 'POST', 'middleware' => ['Auth', 'AdminAccess', 'Admin']],
-
+    '/branding-image/{id}/{format}' => ['controller' => 'SettingController', 'action' => 'image', 'method' => 'GET'],
     '/admin/managers' => ['controller' => 'ManagerController', 'action' => 'index', 'method' => 'GET', 'middleware' => ['Auth', 'AdminAccess']],
     '/admin/managers/create' => ['controller' => 'ManagerController', 'action' => 'create', 'method' => 'GET', 'middleware' => ['Auth', 'AdminAccess']],
     '/admin/managers/store' => ['controller' => 'ManagerController', 'action' => 'store', 'method' => 'POST', 'middleware' => ['Auth', 'AdminAccess']],
