@@ -1,6 +1,6 @@
 <?php
 
-return [
+$routes = [
     '/' => ['controller' => 'HomeController', 'action' => 'index', 'method' => 'GET', 'middleware' => ['Auth']],
     '/home' => ['controller' => 'HomeController', 'action' => 'index', 'method' => 'GET', 'middleware' => ['Auth']],
     '/courses/{id}' => ['controller' => 'CourseController', 'action' => 'show', 'method' => 'GET', 'middleware' => ['Auth']],
@@ -151,7 +151,21 @@ return [
     '/api/admin/activity-logs' => ['controller' => 'ApiController', 'action' => 'activityLogs', 'method' => 'GET'],
 ];
 
+// Google Drive Storage Integration
+foreach ($routes as $path => &$route) {
+    if ($route['controller'] === 'FileController') {
+        $route['controller'] = 'DriveFileController';
+    }
 
+    // Temporarily disable legacy API until secured.
+    if (strpos($path, '/api/') === 0) {
+        $route['controller'] = 'DriveFileController';
+        $route['action'] = 'apiUnavailable';
+    }
+}
+unset($route);
+
+return $routes;
 
 
 
