@@ -8,7 +8,7 @@ use App\Services\DriveStorage;
 /** Web-only cloud storage integration. Keep the original controller for rollback. */
 class DriveFileController extends FileController
 {
-    private const EXTENSIONS = ['pdf','doc','docx','ppt','pptx','xls','xlsx','zip','rar','7z','txt','jpg','jpeg','png','webp','gif','svg','mp3','mp4','webm'];
+    private const EXTENSIONS = ['pdf','doc','docx','ppt','pptx','xls','xlsx','zip','rar','7z','txt','jpg','jpeg','png','webp','gif','svg','mp3','mp4','webm','html','htm'];
     private const TYPES = ['lecture','summary','assignment','model','reference'];
 
     private function canManage($courseId): bool
@@ -53,6 +53,9 @@ class DriveFileController extends FileController
         $extension = strtolower(pathinfo((string)$f['name'], PATHINFO_EXTENSION));
         if (!$size || $size > 500 * 1024 * 1024 || !in_array($extension, self::EXTENSIONS, true)) {
             throw new \RuntimeException('حجم الملف أو امتداده غير مسموح.');
+        }
+        if (in_array($extension, ['html','htm'], true) && $size > 10 * 1024 * 1024) {
+            throw new \RuntimeException('حجم ملخص HTML يتجاوز 10 ميجابايت.');
         }
         $name = 'file_' . bin2hex(random_bytes(16)) . '.' . $extension;
         $path = (new DriveStorage())->upload($f['tmp_name'], $name);
@@ -180,6 +183,14 @@ class DriveFileController extends FileController
         }
         $ext = strtolower((string)$file->file_extension);
         $mime = ['pdf'=>'application/pdf','png'=>'image/png','jpg'=>'image/jpeg','jpeg'=>'image/jpeg','gif'=>'image/gif','webp'=>'image/webp','mp3'=>'audio/mpeg','mp4'=>'video/mp4','webm'=>'video/webm','txt'=>'text/plain; charset=UTF-8'];
+        $isHtml = in_array($ext, ['html','htm'], true);
+        // Active content is always downloaded as an attachment outside preview.
+        if ($isHtml && $inline) {
+            $mime[$ext] = 'text/html; charset=UTF-8';
+            // Enforced HTTP policy, also applies when the raw URL is opened directly.
+            header("Content-Security-Policy: sandbox allow-scripts; default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'");
+            header('Referrer-Policy: no-referrer');
+        }
         $inline = $inline && isset($mime[$ext]);
         $filename = preg_replace('/[^A-Za-z0-9_.-]/','_',basename((string)$file->file_name)) ?: 'download';
         if (session_status() === PHP_SESSION_ACTIVE) session_write_close();
@@ -208,7 +219,30 @@ class DriveFileController extends FileController
         if (!$this->readable($file) || empty($file->file_path)) { $this->notFound(); return; }
         if (($_GET['raw'] ?? '') === '1') { $this->sendFile($file,true,false); return; }
         if (!DriveStorage::isDrivePath((string)$file->file_path) && !$this->legacyPath((string)$file->file_path)) { $this->notFound(); return; }
+        if (in_array(strtolower((string)$file->file_extension), ['html','htm'], true)) {
+            $this->htmlPreview($file); return;
+        }
         $this->view('front/file_preview',['file'=>$file,'fileExtension'=>strtolower((string)$file->file_extension),'backUrl'=>url('/courses/'.$file->course_id)]);
+    }
+
+    /** Untrusted HTML runs only in an opaque-origin sandboxed frame. */
+    private function htmlPreview($file): void
+    {
+        $id = (int)$file->id;
+        $e = static fn($value) => htmlspecialchars((string)$value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+        $title = $e($file->title);
+        $raw = $e(url('/files/'.$id.'/preview?raw=1'));
+        $download = $e(url('/files/'.$id.'/download'));
+        $back = $e(url('/courses/'.(int)$file->course_id));
+        if (session_status() === PHP_SESSION_ACTIVE) session_write_close();
+        header('Content-Type: text/html; charset=UTF-8');
+        header('Cache-Control: private, no-store');
+        header('X-Content-Type-Options: nosniff');
+        header('Referrer-Policy: no-referrer');
+        header("Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; frame-src 'self'; frame-ancestors 'self'; base-uri 'none'; form-action 'none'");
+        echo '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'.$title.'</title>';
+        echo '<style>body{margin:0;font:15px/1.5 system-ui,sans-serif;background:#f4f6fa;color:#17243b;display:flex;flex-direction:column;height:100vh;height:100dvh}header{padding:12px 18px;background:#fff;border-bottom:1px solid #dce2ec;display:flex;align-items:center;gap:12px;flex-wrap:wrap}strong{flex:1;min-width:160px}a{padding:7px 12px;border-radius:8px;background:#245c9e;color:white;text-decoration:none}p{margin:0;padding:6px 16px;font-size:12px;color:#465569}iframe{display:block;border:0;width:100%;flex:1;min-height:0;background:#fff}</style></head><body>';
+        echo '<header><strong>'.$title.'</strong><a href="'.$back.'">العودة للمادة</a><a href="'.$download.'">تحميل HTML</a></header><p>معاينة محتوى دراسي معزول — لا تدخل كلمات المرور أو البيانات الشخصية داخل الملخص.</p><iframe sandbox="allow-scripts" referrerpolicy="no-referrer" src="'.$raw.'" title="'.$title.'"></iframe></body></html>';
     }
 
     /** Temporary explicit response for the old unverified file API routes. */
