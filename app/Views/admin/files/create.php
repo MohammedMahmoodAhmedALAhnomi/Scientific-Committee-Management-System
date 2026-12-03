@@ -64,7 +64,7 @@
                     <label for="file" class="form-label fw-bold" id="fileInputLabel">
                         الملف المرفق <span class="text-danger" id="fileRequiredStar">*</span>
                     </label>
-                    <input type="file" class="form-control rounded-3" id="file" name="file" accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.zip,.rar,.7z,.txt,.jpg,.jpeg,.png,.webp,.gif,.svg">
+                    <input type="file" class="form-control rounded-3" id="file" name="file" accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.zip,.rar,.7z,.txt,.jpg,.jpeg,.png,.webp,.gif,.svg,.html,.htm">
                     <small class="text-muted d-block mt-1" id="fileInputHelp">
                         <i class="fas fa-info-circle me-1 text-primary"></i>يدعم جميع المستندات والصور (PDF, Word, Excel, PowerPoint, JPG, PNG, WEBP) بحد أقصى <strong>500MB</strong>.
                     </small>
