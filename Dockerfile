@@ -14,7 +14,7 @@ WORKDIR /app
 COPY . .
 
 RUN composer install --no-dev --optimize-autoloader
-
+RUN printf 'upload_max_filesize=500M\npost_max_size=520M\nmax_execution_time=600\nmax_input_time=600\n' > /usr/local/etc/php/conf.d/uploads.ini
 EXPOSE 8080
 
 CMD php -S 0.0.0.0:${PORT:-8080} -t public
