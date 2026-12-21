@@ -20,35 +20,56 @@ class File extends Model
     }
 
     public static function getByCourse(int $courseId, string $sort = 'newest', int $page = 1, int $perPage = 20): array
-    {
-        self::ensureColumns();
-        $orderBy = match ($sort) {
-            'downloads' => 'f.download_count DESC, f.id ASC',
-            default => 'f.id ASC',
-        };
-        $total = Database::raw(
-            "SELECT COUNT(*) FROM files f WHERE f.course_id = ? AND f.is_approved = 1",
-            [$courseId]
-        )->fetchColumn();
-        $page = max(1, $page);
-        $perPage = max(1, $perPage);
-        $offset = ($page - 1) * $perPage;
-        $rows = Database::fetchAll(
-             "SELECT f.*, u.full_name as uploader_name,
-             (SELECT COUNT(*) FROM files earlier
-             WHERE earlier.course_id = f.course_id
-             AND earlier.is_approved = 1
-             AND COALESCE(earlier.file_type, 'lecture') = COALESCE(f.file_type, 'lecture')
-             AND earlier.id <= f.id) AS file_number
+   {
+    self::ensureColumns();
+
+    $orderBy = match ($sort) {
+        'downloads' => 'f.download_count DESC, f.id ASC',
+        default => 'f.id ASC',
+    };
+
+    $page = max(1, $page);
+    $perPage = max(1, $perPage);
+    $offset = ($page - 1) * $perPage;
+
+    $typeCounts = Database::fetchAll(
+        "SELECT COALESCE(f.file_type, 'lecture') AS file_type, COUNT(*) AS total
+         FROM files f
+         WHERE f.course_id = ? AND f.is_approved = 1
+         GROUP BY COALESCE(f.file_type, 'lecture')",
+        [$courseId]
+    );
+
+    $rows = [];
+    $total = 0;
+    $pages = 1;
+
+    foreach ($typeCounts as $typeCount) {
+        $total += (int)$typeCount->total;
+        $pages = max($pages, (int)ceil((int)$typeCount->total / $perPage));
+
+        $typeRows = Database::fetchAll(
+            "SELECT f.*, u.full_name as uploader_name,
+                (SELECT COUNT(*)
+                 FROM files earlier
+                 WHERE earlier.course_id = f.course_id
+                   AND earlier.is_approved = 1
+                   AND COALESCE(earlier.file_type, 'lecture') = COALESCE(f.file_type, 'lecture')
+                   AND earlier.id <= f.id) AS file_number
              FROM files f
              JOIN users u ON u.id = f.uploaded_by
              WHERE f.course_id = ? AND f.is_approved = 1
+               AND COALESCE(f.file_type, 'lecture') = ?
              ORDER BY $orderBy
              LIMIT {$perPage} OFFSET {$offset}",
-            [$courseId]
+            [$courseId, $typeCount->file_type]
         );
-        return ['files' => $rows, 'total' => (int)$total, 'pages' => max(1, (int)ceil($total / $perPage))];
+
+        $rows = array_merge($rows, $typeRows);
     }
+
+    return ['files' => $rows, 'total' => $total, 'pages' => $pages];
+}
 
     public static function getAllWithDetails(?string $where = null, array $params = []): array
     {
