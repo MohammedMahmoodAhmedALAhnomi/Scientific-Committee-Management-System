@@ -103,7 +103,7 @@ CREATE TABLE IF NOT EXISTS files (
     file_path VARCHAR(500) NOT NULL,
     file_size BIGINT DEFAULT 0,
     file_extension VARCHAR(10),
-    file_type ENUM('lecture', 'summary', 'model', 'reference') DEFAULT 'lecture',
+    file_type VARCHAR(50) NOT NULL DEFAULT 'lecture',
     download_count INT DEFAULT 0,
     is_approved BOOLEAN DEFAULT TRUE,
     doctor_name VARCHAR(255) DEFAULT NULL,
