@@ -9,7 +9,7 @@ use App\Services\DriveStorage;
 class DriveFileController extends FileController
 {
     private const EXTENSIONS = ['pdf','doc','docx','ppt','pptx','xls','xlsx','zip','rar','7z','txt','jpg','jpeg','png','webp','gif','svg','mp3','mp4','webm','html','htm'];
-    private const TYPES = ['lecture','summary','assignment','model','reference'];
+    private const TYPES = ['lecture','lecture_practical','summary','assignment','model','reference'];
 
     private function canManage($courseId): bool
     {
