@@ -98,7 +98,7 @@ class FileController extends Controller
         if (!$this->isPost() || !verify_csrf()) {
             redirect(url('/admin/files'));
         }
-
+        File::ensureColumns();
         $managedLevelId = get_managed_level_id();
         $managedMajorId = get_managed_major_id();
 
@@ -235,7 +235,7 @@ class FileController extends Controller
         if (!$this->isPost() || !verify_csrf()) {
             redirect(url('/admin/files'));
         }
-
+        File::ensureColumns();
         $id = $this->postParam('id');
         $file = File::find($id);
 
