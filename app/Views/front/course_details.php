@@ -86,9 +86,9 @@
 
 <div>
         <?php
-        $typeLabels = ['lecture' => 'محاضرات', 'summary' => 'ملخصات', 'assignment' => 'تكاليف', 'model' => 'نماذج', 'reference' => 'مراجع'];
-        $typeIcons = ['lecture' => 'fa-book', 'summary' => 'fa-file-lines', 'assignment' => 'fa-clipboard-list', 'model' => 'fa-clipboard', 'reference' => 'fa-bookmark'];
-        $typeColors = ['lecture' => 'primary', 'summary' => 'success', 'assignment' => 'warning', 'model' => 'info', 'reference' => 'secondary'];
+        $typeLabels = ['lecture' => 'محاضرات نظرية', 'lecture_practical' => 'محاضرات عملية', 'summary' => 'ملخصات', 'assignment' => 'تكاليف', 'model' => 'نماذج', 'reference' => 'مراجع'];
+        $typeIcons = ['lecture' => 'fa-book', 'lecture_practical' => 'fa-flask', 'summary' => 'fa-file-lines', 'assignment' => 'fa-clipboard-list', 'model' => 'fa-clipboard', 'reference' => 'fa-bookmark'];
+        $typeColors = ['lecture' => 'primary', 'lecture_practical' => 'info', 'summary' => 'success', 'assignment' => 'warning', 'model' => 'info', 'reference' => 'secondary'];
         $grouped = [];
         foreach ($files as $file) {
             $t = $file->file_type ?? 'lecture';
