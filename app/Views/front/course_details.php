@@ -125,8 +125,7 @@
                     <div class="tab-pane fade <?php echo $first ? 'show active' : ''; ?>" id="content-<?php echo $key; ?>" role="tabpanel">
                         <!-- Modern Luxury Files Cards Grid -->
                         <div class="row g-3">
-                            <?php 
-                            $fileCounter = 1;
+                            <?php
                             foreach ($grouped[$key] as $file): 
                                 $fExt = strtolower($file->file_extension ?? '');
                                 $isTextAssig  = ($fExt === 'text' || empty($file->file_path));
@@ -161,7 +160,7 @@
                                                             <?php echo strtoupper($fExt ?: 'FILE'); ?>
                                                         </span>
                                                         <span class="badge bg-primary bg-opacity-10 text-primary rounded-pill px-2 py-1 small fw-bold">
-                                                            #<?php echo $fileCounter++; ?>
+                                                            #<?php echo (int)$file->file_number; ?>
                                                         </span>
                                                     </div>
                                                     <small class="text-muted d-block" style="font-size: 0.76rem;">
