@@ -23,8 +23,8 @@ class File extends Model
     {
         self::ensureColumns();
         $orderBy = match ($sort) {
-            'downloads' => 'f.download_count DESC, f.created_at DESC',
-            default => 'f.created_at DESC',
+            'downloads' => 'f.download_count DESC, f.id ASC',
+            default => 'f.id ASC',
         };
         $total = Database::raw(
             "SELECT COUNT(*) FROM files f WHERE f.course_id = ? AND f.is_approved = 1",
@@ -34,7 +34,12 @@ class File extends Model
         $perPage = max(1, $perPage);
         $offset = ($page - 1) * $perPage;
         $rows = Database::fetchAll(
-            "SELECT f.*, u.full_name as uploader_name
+             "SELECT f.*, u.full_name as uploader_name,
+             (SELECT COUNT(*) FROM files earlier
+             WHERE earlier.course_id = f.course_id
+             AND earlier.is_approved = 1
+             AND COALESCE(earlier.file_type, 'lecture') = COALESCE(f.file_type, 'lecture')
+             AND earlier.id <= f.id) AS file_number
              FROM files f
              JOIN users u ON u.id = f.uploaded_by
              WHERE f.course_id = ? AND f.is_approved = 1
