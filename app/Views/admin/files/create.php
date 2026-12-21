@@ -30,7 +30,8 @@
                     <label for="file_type" class="form-label fw-bold">تصنيف المحتوى <span class="text-danger">*</span></label>
                     <select class="form-select rounded-3" id="file_type" name="file_type" required>
                         <option value="">اختر التصنيف</option>
-                        <option value="lecture" <?php echo old('file_type') === 'lecture' ? 'selected' : ''; ?>>📚 محاضرة</option>
+                        <option value="lecture" <?php echo old('file_type') === 'lecture' ? 'selected' : ''; ?>>📚 محاضرة نظرية</option>
+                        <option value="lecture_practical" <?php echo old('file_type') === 'lecture_practical' ? 'selected' : ''; ?>>🔬 محاضرة عملية</option>
                         <option value="summary" <?php echo old('file_type') === 'summary' ? 'selected' : ''; ?>>📝 ملخص</option>
                         <option value="assignment" <?php echo old('file_type') === 'assignment' ? 'selected' : ''; ?>>📋 تكليف (صورة، ملف، أو نص مباشر)</option>
                         <option value="model" <?php echo old('file_type') === 'model' ? 'selected' : ''; ?>>📑 نماذج اختبارات</option>
@@ -156,7 +157,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     function updateFormMode() {
         var selectedType = fileTypeSelect.value;
-        var config = typeConfigs[selectedType];
+        var config = typeConfigs[selectedType === 'lecture_practical' ? 'lecture' : selectedType];
 
         if (config) {
             titleLabel.innerHTML = config.titleLabel;
