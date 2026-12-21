@@ -137,7 +137,8 @@ $typeColors = [
             <!-- Type Filter -->
             <select id="fileTypeFilter" class="form-select form-select-sm rounded-pill px-3 shadow-none border" style="width: auto; max-width: 150px;">
                 <option value="">جميع التصنيفات</option>
-                <option value="lecture">محاضرة</option>
+                <option value="lecture">محاضرة نظري</option> 
+                <option value="lecture_practical">محاضرة عملي</option>
                 <option value="summary">ملخص</option>
                 <option value="assignment">تكليف</option>
                 <option value="model">نماذج أسئلة</option>
