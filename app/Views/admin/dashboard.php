@@ -249,7 +249,7 @@
                                         <td>
                                             <span class="badge rounded-pill px-3 py-1 <?php
                                                 $t = $file->file_type ?? '';
-                                                $lbls = ['lecture' => 'محاضرة', 'summary' => 'ملخص', 'assignment' => 'تكليف', 'model' => 'نماذج', 'reference' => 'مرجع'];
+                                                $lbls = ['lecture' => 'محاضرة نظري', 'lecture_practical' => 'محاضرة عملي', 'summary' => 'ملخص', 'assignment' => 'تكليف', 'model' => 'نماذج', 'reference' => 'مرجع'];
                                                 $cls = match($t) {
                                                     'summary' => 'bg-success text-white',
                                                     'assignment' => 'bg-warning text-dark border border-warning fw-bold',
