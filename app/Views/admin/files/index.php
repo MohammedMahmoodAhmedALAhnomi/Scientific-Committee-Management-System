@@ -7,7 +7,7 @@ $isAdmin       = (($_SESSION['user_role'] ?? '') === 'admin');
 
 // File types definition
 $typeLabels = [
-    'lecture'    => 'محاضرة', 
+    'lecture'    => 'محاضرة نظري', 'lecture_practical' => 'محاضرة عملي', 
     'summary'    => 'ملخص', 
     'assignment' => 'تكليف', 
     'model'      => 'نماذج أسئلة', 
@@ -15,6 +15,7 @@ $typeLabels = [
 ];
 $typeIcons = [
     'lecture'    => 'fas fa-chalkboard-teacher', 
+    'lecture_practical' => 'fas fa-flask',
     'summary'    => 'fas fa-file-alt', 
     'assignment' => 'fas fa-clipboard-list', 
     'model'      => 'fas fa-tasks', 
@@ -22,6 +23,7 @@ $typeIcons = [
 ];
 $typeColors = [
     'lecture'    => 'bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25',
+    'lecture_practical' => 'bg-info bg-opacity-10 text-info border border-info border-opacity-25',
     'summary'    => 'bg-success bg-opacity-10 text-success border border-success border-opacity-25',
     'assignment' => 'bg-warning bg-opacity-15 text-dark border border-warning border-opacity-25',
     'model'      => 'bg-info bg-opacity-10 text-info border border-info border-opacity-25',
