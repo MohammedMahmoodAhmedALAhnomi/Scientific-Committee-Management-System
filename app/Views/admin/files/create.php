@@ -4,6 +4,7 @@
         <p class="text-muted small mb-0">رفع محاضرة، ملخص، نموذج اختبار، مرجع، أو تكليف دراسي</p>
     </div>
     <div>
+        
         <a href="<?php echo url('/admin/files'); ?>" class="btn btn-outline-secondary rounded-pill px-3">
             <i class="fas fa-arrow-right ms-1"></i>عودة
         </a>
